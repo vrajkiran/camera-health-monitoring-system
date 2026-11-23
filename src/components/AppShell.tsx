@@ -5,6 +5,7 @@ import { DashboardPage } from '../pages/DashboardPage';
 import { CamerasPage } from '../pages/CamerasPage';
 import { SwitchesTopologyPage } from '../pages/SwitchesTopologyPage';
 import { AlertsIncidentsPage } from '../pages/AlertsIncidentsPage';
+import { MaintenancePage } from '../pages/MaintenancePage';
 
 interface AppShellProps {
   children?: React.ReactNode;
@@ -14,7 +15,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const { user, role, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [currentTime, setCurrentTime] = useState<string>('');
-  const [activeNav, setActiveNav] = useState<'dashboard' | 'cameras' | 'topology' | 'alerts' | 'analytics' | 'reports' | 'settings'>('dashboard');
+  const [activeNav, setActiveNav] = useState<'dashboard' | 'cameras' | 'topology' | 'alerts' | 'maintenance' | 'analytics' | 'reports' | 'settings'>('dashboard');
 
   useEffect(() => {
     const updateTime = () => {
@@ -31,6 +32,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     { id: 'cameras', label: 'Camera Nodes', icon: 'videocam' },
     { id: 'topology', label: 'Network Topology', icon: 'hub' },
     { id: 'alerts', label: 'Incidents & Alerts', icon: 'notifications' },
+    { id: 'maintenance', label: 'Maintenance', icon: 'build' },
     { id: 'analytics', label: 'AI Risk Analytics', icon: 'monitoring' },
     { id: 'reports', label: 'Enterprise Reports', icon: 'summarize' },
     { id: 'settings', label: 'System Settings', icon: 'settings' },
@@ -167,6 +169,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             <SwitchesTopologyPage />
           ) : activeNav === 'alerts' ? (
             <AlertsIncidentsPage />
+          ) : activeNav === 'maintenance' ? (
+            <MaintenancePage />
           ) : (
             <div className="space-y-4 max-w-7xl mx-auto">
               <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs flex items-center justify-between">
