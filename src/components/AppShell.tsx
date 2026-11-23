@@ -4,6 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { DashboardPage } from '../pages/DashboardPage';
 import { CamerasPage } from '../pages/CamerasPage';
 import { SwitchesTopologyPage } from '../pages/SwitchesTopologyPage';
+import { AlertsIncidentsPage } from '../pages/AlertsIncidentsPage';
 
 interface AppShellProps {
   children?: React.ReactNode;
@@ -164,6 +165,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             <CamerasPage />
           ) : activeNav === 'topology' ? (
             <SwitchesTopologyPage />
+          ) : activeNav === 'alerts' ? (
+            <AlertsIncidentsPage />
           ) : (
             <div className="space-y-4 max-w-7xl mx-auto">
               <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs flex items-center justify-between">

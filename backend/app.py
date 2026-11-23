@@ -1010,6 +1010,10 @@ class Handler(BaseHTTPRequestHandler):
                 json_response(self, get_prediction_history(target_id))
             elif path == "/api/escalations":
                 json_response(self, get_escalations())
+            elif path == "/api/incidents":
+                query = parse_qs(parsed.query)
+                status = (query.get("status") or [None])[0]
+                json_response(self, get_incidents(status))
             elif path == "/api/switches/stats":
                 json_response(self, switch_stats())
             elif path == "/api/switches":
