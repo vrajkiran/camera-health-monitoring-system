@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page 9 - Enterprise Reports & Analytics Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #2563eb;
+      background-color: #eff6ff;
+      border: 1px solid #dbeafe;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      margin-bottom: 8px;
+    }
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #2563eb;
+    }
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .status-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: #059669;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Cards */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    /* Period Cards Selector */
+    .period-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .period-card {
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      background: #f8fafc;
+      transition: all 0.15s ease;
+    }
+    .period-card.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .period-card .p-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .period-card.active .p-title {
+      color: #1d4ed8;
+    }
+    .period-card .p-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Options Bar */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      margin-bottom: 20px;
+    }
+    .format-selector {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .format-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      margin-right: 4px;
+    }
+    .format-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .format-pill.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .email-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    /* Primary CTA */
+    .cta-btn {
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+    }
+    .cta-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Table */
+    .table-container {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .table-container th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .table-container td {
+      padding: 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: middle;
+    }
+    .table-container tr:last-child td {
+      border-bottom: none;
+    }
+    .report-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .action-btn-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .action-btn-sm.primary {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Enterprise System
+        </div>
+        <h1 class="title">Enterprise Reports & Compliance</h1>
+        <p class="subtitle">Generate instant CSV data exports, monthly SLA summaries, and executive audit digests.</p>
+      </div>
+      <div class="status-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Audit Service Ready
+      </div>
+    </div>
+
+    <!-- Generator Card -->
+    <div class="card">
+      <div class="card-title">Generate New Report</div>
+      <div class="card-desc">Select a reporting window and format to immediately export surveillance telemetry.</div>
+
+      <!-- Period Selection -->
+      <div class="period-grid">
+        <div class="period-card active">
+          <div class="p-title">
+            <span>Daily Health Digest</span>
+            <span style="font-size: 16px;">📅</span>
+          </div>
+          <div class="p-desc">Last 24 hours. Offline cameras, critical alerts, and active maintenance.</div>
+        </div>
+
+        <div class="period-card">
+          <div class="p-title">
+            <span>Weekly Summary</span>
+            <span style="font-size: 16px;">📊</span>
+          </div>
+          <div class="p-desc">Last 7 days. Network uptime %, MTTR trends, and switch latency.</div>
+        </div>
+
+        <div class="period-card">
+          <div class="p-title">
+            <span>Monthly SLA Report</span>
+            <span style="font-size: 16px;">🏆</span>
+          </div>
+          <div class="p-desc">Last 30 days. Formal executive SLA audit & AI root cause distribution.</div>
+        </div>
+      </div>
+
+      <!-- Format & Options -->
+      <div class="options-row">
+        <div class="format-selector">
+          <span class="format-label">Export Format:</span>
+          <button class="format-pill active">CSV Spreadsheet</button>
+          <button class="format-pill">PDF / HTML Executive</button>
+        </div>
+        <label class="email-toggle">
+          <input type="checkbox" checked style="accent-color: #2563eb;">
+          <span>Send copy to registered administrator email</span>
+        </label>
+      </div>
+
+      <!-- Action Button -->
+      <button class="cta-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Generate & Download Daily Report
+      </button>
+    </div>
+
+    <!-- Reports Archive Card -->
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div style="padding: 20px 24px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <div class="card-title" style="margin-bottom: 2px;">Generated Reports Archive</div>
+          <div style="font-size: 13px; color: #64748b;">Previous executive digests generated by scheduled jobs or manual exports.</div>
+        </div>
+        <span class="report-badge" style="background: #e2e8f0;">5 Reports Stored</span>
+      </div>
+
+      <table class="table-container">
+        <thead>
+          <tr>
+            <th>Report Title</th>
+            <th>Reporting Window</th>
+            <th>Generated At</th>
+            <th>Type</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="font-weight: 600; color: #0f172a;">Daily Camera Health Digest</div>
+              <div style="font-size: 12px; color: #64748b;">System automated executive summary</div>
+            </td>
+            <td>22 Nov – 23 Nov 2026</td>
+            <td>Today, 00:00 UTC</td>
+            <td><span class="report-badge" style="background: #eff6ff; color: #1d4ed8;">Daily</span></td>
+            <td style="text-align: right;">
+              <button class="action-btn-sm primary" style="margin-right: 6px;">⬇ Download CSV</button>
+              <button class="action-btn-sm">View HTML</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div style="font-weight: 600; color: #0f172a;">Monthly Campus SLA & Compliance</div>
+              <div style="font-size: 12px; color: #64748b;">Official November availability record</div>
+            </td>
+            <td>01 Nov – 20 Nov 2026</td>
+            <td>20 Nov 2026, 18:30</td>
+            <td><span class="report-badge" style="background: #fdf2f8; color: #be185d;">Monthly</span></td>
+            <td style="text-align: right;">
+              <button class="action-btn-sm primary" style="margin-right: 6px;">⬇ Download CSV</button>
+              <button class="action-btn-sm">View HTML</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div style="font-weight: 600; color: #0f172a;">Weekly Network & Switch Uptime</div>
+              <div style="font-size: 12px; color: #64748b;">Switch packet loss and telemetry log</div>
+            </td>
+            <td>Week 46 (10 Nov – 17 Nov)</td>
+            <td>17 Nov 2026, 00:00</td>
+            <td><span class="report-badge" style="background: #f0fdf4; color: #15803d;">Weekly</span></td>
+            <td style="text-align: right;">
+              <button class="action-btn-sm primary" style="margin-right: 6px;">⬇ Download CSV</button>
+              <button class="action-btn-sm">View HTML</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -56,3 +56,57 @@ export async function apiRequest<T = any>(
 
   return response.json();
 }
+
+/**
+ * Downloads a binary or raw text file (e.g. CSV, PDF) without JSON parsing.
+ * Resolves ISSUE-18: CSV downloads trigger JSON parse errors in generic api() caller.
+ */
+export async function downloadBlob(
+  endpoint: string,
+  fallbackFilename: string = 'download.csv'
+): Promise<{ ok: boolean; filename: string }> {
+  const token = getStoredToken();
+  const headers = new Headers();
+
+  if (token) {
+    headers.set('Authorization', `Bearer ${token}`);
+  }
+
+  const response = await fetch(endpoint, {
+    method: 'GET',
+    headers,
+  });
+
+  if (response.status === 401) {
+    clearStoredAuth();
+    window.dispatchEvent(new CustomEvent('session-expired'));
+    throw new Error('Authentication required or session expired.');
+  }
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => `HTTP ${response.status}`);
+    throw new Error(`File download failed: ${errorText || response.statusText}`);
+  }
+
+  // Parse filename from Content-Disposition header if available
+  let filename = fallbackFilename;
+  const disposition = response.headers.get('Content-Disposition');
+  if (disposition && disposition.includes('filename=')) {
+    const match = disposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+    if (match && match[1]) {
+      filename = match[1].replace(/['"]/g, '').trim();
+    }
+  }
+
+  const blob = await response.blob();
+  const blobUrl = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = blobUrl;
+  link.setAttribute('download', filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.URL.revokeObjectURL(blobUrl);
+
+  return { ok: true, filename };
+}
