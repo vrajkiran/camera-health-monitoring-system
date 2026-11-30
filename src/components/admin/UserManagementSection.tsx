@@ -74,9 +74,9 @@ export const UserManagementSection: React.FC<UserManagementSectionProps> = ({
           <p className="font-semibold text-slate-700 dark:text-slate-300">No users found.</p>
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-auto max-h-[520px] custom-scrollbar">
           <table className="w-full text-left text-xs border-collapse">
-            <thead>
+            <thead className="sticky top-0 bg-slate-50 dark:bg-slate-900 z-10 shadow-xs">
               <tr className="bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-semibold uppercase text-[11px] tracking-wider">
                 <th className="py-3 px-4">User</th>
                 <th className="py-3 px-4">Email Address</th>

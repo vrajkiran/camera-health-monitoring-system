@@ -37,7 +37,7 @@ export const DiagnosisValidationList: React.FC<DiagnosisValidationListProps> = (
       </div>
 
       {/* Review List */}
-      <div className="space-y-3">
+      <div className="space-y-3 max-h-[500px] overflow-y-auto custom-scrollbar pr-1">
         {reviews.map((item) => {
           const isPending = item.status === 'PENDING';
           const isVerified = item.status === 'VERIFIED';

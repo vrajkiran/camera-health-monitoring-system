@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { IncidentItem } from '../../types/dashboard';
 
 interface RecentIncidentsWidgetProps {
@@ -10,7 +10,9 @@ export const RecentIncidentsWidget: React.FC<RecentIncidentsWidgetProps> = ({
   incidents,
   onViewAll,
 }) => {
-  const items: IncidentItem[] = incidents.length > 0 ? incidents.slice(0, 4) : [
+  const [filterSeverity, setFilterSeverity] = useState<string>('ALL');
+
+  const rawItems: IncidentItem[] = incidents.length > 0 ? incidents : [
     {
       id: 1,
       camera_id: 201,
@@ -47,7 +49,21 @@ export const RecentIncidentsWidget: React.FC<RecentIncidentsWidgetProps> = ({
       root_cause: 'Video Stream Artifacts',
       created_at: 'Yesterday, 09:12',
     },
+    {
+      id: 5,
+      camera_id: 108,
+      camera_name: 'CAM-N-108',
+      severity: 'CRITICAL',
+      status: 'OPEN',
+      root_cause: 'No RTSP Video Feed Received',
+      created_at: 'Nov 29, 21:05',
+    },
   ];
+
+  const items = rawItems.filter((item) => {
+    if (filterSeverity === 'ALL') return true;
+    return item.severity === filterSeverity;
+  });
 
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -96,50 +112,72 @@ export const RecentIncidentsWidget: React.FC<RecentIncidentsWidgetProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#11192b] rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
-      <div className="flex justify-between items-center mb-5">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-          <span className="material-symbols-outlined text-rose-500">crisis_alert</span>
-          Recent Incidents Log
-        </h2>
-        {onViewAll && (
-          <button
-            onClick={onViewAll}
-            className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 uppercase tracking-wider"
-          >
-            View Full Log
-          </button>
-        )}
+    <div className="bg-white dark:bg-[#11192b] rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[380px]">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800 flex-shrink-0">
+        <div className="flex items-center gap-2">
+          <span className="material-symbols-outlined text-rose-500 text-xl">warning</span>
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            Recent Incidents & Root Causes
+          </h2>
+          <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono font-medium">
+            {items.length} incidents
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          {['ALL', 'CRITICAL', 'WARNING'].map((sev) => (
+            <button
+              key={sev}
+              onClick={() => setFilterSeverity(sev)}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors ${
+                filterSeverity === sev
+                  ? 'bg-rose-600 text-white shadow-xs'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {sev}
+            </button>
+          ))}
+          {onViewAll && (
+            <button
+              onClick={onViewAll}
+              className="text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 ml-2"
+            >
+              View All
+            </button>
+          )}
+        </div>
       </div>
 
-      <div className="overflow-x-auto flex-1">
+      <div className="flex-1 overflow-x-auto overflow-y-auto custom-scrollbar">
         <table className="w-full text-left border-collapse min-w-[560px]">
-          <thead>
+          <thead className="sticky top-0 bg-white dark:bg-[#11192b] z-10">
             <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-              <th className="py-2.5 px-3">Time</th>
-              <th className="py-2.5 px-3">Asset</th>
-              <th className="py-2.5 px-3">Severity</th>
-              <th className="py-2.5 px-3">Root Cause</th>
-              <th className="py-2.5 px-3 text-right">Status</th>
+              <th className="py-2 px-3">Camera / Asset</th>
+              <th className="py-2 px-3">Severity</th>
+              <th className="py-2 px-3">Root Cause Diagnosis</th>
+              <th className="py-2 px-3">Status</th>
+              <th className="py-2 px-3 text-right">Timestamp</th>
             </tr>
           </thead>
           <tbody className="text-xs divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
-            {items.map((inc) => (
+            {items.map((item) => (
               <tr
-                key={inc.id}
+                key={item.id}
                 className="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition-colors"
               >
-                <td className="py-3 px-3 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
-                  {inc.created_at}
+                <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span className="material-symbols-outlined text-slate-400 text-[18px]">videocam</span>
+                  <span>{item.camera_name}</span>
                 </td>
-                <td className="py-3 px-3 font-bold text-slate-900 dark:text-white">
-                  {inc.camera_name}
+                <td className="py-2.5 px-3">{getSeverityPill(item.severity)}</td>
+                <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300">
+                  {item.root_cause || 'Diagnostic In Progress'}
                 </td>
-                <td className="py-3 px-3">{getSeverityPill(inc.severity)}</td>
-                <td className="py-3 px-3 text-slate-600 dark:text-slate-300">
-                  {inc.root_cause}
+                <td className="py-2.5 px-3">{getStatusBadge(item.status)}</td>
+                <td className="py-2.5 px-3 text-right text-slate-500 dark:text-slate-400 text-[11px] font-mono">
+                  {item.created_at || 'Just now'}
                 </td>
-                <td className="py-3 px-3 text-right">{getStatusBadge(inc.status)}</td>
               </tr>
             ))}
           </tbody>

@@ -164,7 +164,11 @@ def load_models(path=None):
     if not hmac.compare_digest(actual_sig, expected_sig):
         logging.error("ML model HMAC signature mismatch! Rejecting untrusted model pickle.")
         return None
-    rf = pickle.loads(rf_bytes)
-    iso = pickle.loads(iso_bytes)
-    meta = pickle.loads(meta_bytes)
+    try:
+        rf = pickle.loads(rf_bytes)
+        iso = pickle.loads(iso_bytes)
+        meta = pickle.loads(meta_bytes)
+    except Exception as e:
+        logging.warning("Could not unpickle existing models (likely missing sklearn): %s. Re-training with available backend...", e)
+        return None
     return {"random_forest": rf, "isolation_forest": iso, "feature_names": meta.get("feature_names", feature_names()), "backend": meta.get("backend", "unknown")}

@@ -80,7 +80,7 @@ export const SwitchDetailsModal: React.FC<SwitchDetailsModalProps> = ({ switchIt
         </div>
 
         {/* Connected Cameras Table */}
-        <div className="p-6 overflow-y-auto flex-1">
+        <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
             <span>Downlink Camera Endpoints ({cameras.length})</span>
             <span className="text-xs font-normal text-slate-400">

@@ -50,7 +50,7 @@ export const MaintenancePage: React.FC = () => {
             {activeSessions.length === 0 ? (
               <MaintenanceEmptyState />
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-3 max-h-[460px] overflow-y-auto custom-scrollbar pr-1">
                 {activeSessions.map((session) => (
                   <ActiveMaintenanceCard
                     key={session.id}

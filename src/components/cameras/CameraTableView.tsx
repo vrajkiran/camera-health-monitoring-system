@@ -82,10 +82,10 @@ export const CameraTableView: React.FC<CameraTableViewProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-[#11192b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-      <div className="overflow-x-auto">
+    <div className="bg-white dark:bg-[#11192b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+      <div className="overflow-x-auto overflow-y-auto max-h-[640px] custom-scrollbar">
         <table className="w-full text-left border-collapse min-w-[760px]">
-          <thead>
+          <thead className="sticky top-0 bg-slate-50 dark:bg-slate-900 z-10">
             <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
               <th
                 onClick={() => handleHeaderClick('name')}

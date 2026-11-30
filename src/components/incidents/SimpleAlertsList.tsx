@@ -45,7 +45,7 @@ export const SimpleAlertsList: React.FC<SimpleAlertsListProps> = ({
           No alert notifications recorded.
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800/80 max-h-[580px] overflow-y-auto custom-scrollbar">
           {alerts.map((alert) => {
             const isUnread = !alert.is_read;
             const isCritical = alert.severity === 'CRITICAL';

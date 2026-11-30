@@ -74,7 +74,9 @@ export const CameraDetailsDrawer: React.FC<CameraDetailsDrawerProps> = ({
   // Generate SVG sparkline points
   const pingPoints = history.slice(-20).map((h, i, arr) => {
     const x = (i / (arr.length - 1 || 1)) * 320;
-    const lat = h.latency_ms ?? 100;
+    // Support both latency_ms and response_time_ms from backend
+    const rawLat = (h as any).response_time_ms ?? h.latency_ms ?? 50;
+    const lat = typeof rawLat === 'number' && !isNaN(rawLat) ? rawLat : 50;
     const y = 80 - Math.min(75, Math.max(5, (lat / 150) * 80));
     return `${x},${y}`;
   });
@@ -116,7 +118,7 @@ export const CameraDetailsDrawer: React.FC<CameraDetailsDrawerProps> = ({
           </div>
 
           {/* Drawer Body */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
             {/* Status & Quick Diagnostic Button */}
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
